@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FERTIMARKET | Galería</title>
+  <style>
+    :root {
+      --verde: #1e7a3e;
+      --verde-oscuro: #145a2c;
+      --verde-claro: #28964e;
+      --amarillo: #f4c430;
+      --dorado: #c9971c;
+      --crema: #fbf8f1;
+      --fondo: #f7faf7;
+      --texto: #222222;
+      --borde: #dce8df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.6; }
+
+    header { position: sticky; top: 0; z-index: 60; background: #ffffff; border-bottom: 1px solid var(--borde); }
+    .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--verde-oscuro); }
+    .marca img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
+    .marca strong { font-size: 1.15rem; letter-spacing: 0.6px; display: block; line-height: 1.1; }
+    .marca small { font-size: 0.75rem; color: #555; }
+
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    nav > a, .drop-btn { color: var(--texto); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: transparent; border: none; cursor: pointer; }
+    nav > a:hover, nav > a.activo, .drop-btn:hover { background: #eaf4ed; color: var(--verde-oscuro); }
+    .dropdown { position: relative; }
+    .dropdown-menu { display: none; position: absolute; top: 110%; left: 0; min-width: 190px; background: #ffffff; border: 1px solid var(--borde); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.12); }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; padding: 8px 12px; color: var(--verde-oscuro); text-decoration: none; font-weight: 600; border-radius: 7px; font-size: 0.9rem; }
+    .dropdown-menu a:hover { background: #eef7f0; }
+
+    .btn-carrito { background: var(--amarillo); color: var(--verde-oscuro); text-decoration: none; font-weight: 800; padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
+
+    .hero-gal {
+      background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde) 65%, var(--verde-claro) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 3.6rem 1.5rem;
+    }
+    .hero-gal .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+    .hero-gal h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+    }
+
+    main { max-width: 1140px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+    .intro-box {
+      background: var(--crema);
+      border: 1px solid #ede6d6;
+      border-radius: 16px;
+      padding: 2.8rem 1.6rem;
+      text-align: center;
+      margin-bottom: 3.2rem;
+    }
+    .intro-box .kicker { font-size: 0.76rem; letter-spacing: 3px; text-transform: uppercase; color: #8c6d23; font-weight: 700; margin-bottom: 0.55rem; }
+    .intro-box h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.75rem, 3.4vw, 2.4rem); color: var(--verde-oscuro); margin-bottom: 0.75rem; }
+    .linea-dorada { width: 64px; height: 3px; background: var(--dorado); margin: 0 auto 1.2rem; border-radius: 99px; }
+    .intro-box p { max-width: 680px; margin: 0 auto 1.8rem; color: #4f5550; }
+    .sello {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      background: #ffffff;
+      border: 2px solid var(--dorado);
+      border-radius: 14px;
+      padding: 1rem 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .sello strong { font-family: Georgia, serif; font-size: 1.65rem; color: var(--verde-oscuro); line-height: 1; }
+    .sello span { font-weight: 700; color: #222; font-size: 0.98rem; }
+    .sello small { color: #666; font-size: 0.84rem; }
+
+    .sec-head { text-align: center; margin-bottom: 1.8rem; }
+    .sec-head .kicker { font-size: 0.76rem; letter-spacing: 2.8px; text-transform: uppercase; color: var(--verde); font-weight: 800; }
+    .sec-head h2 { font-family: Georgia, "Times New Roman", serif; font-size: 2.05rem; color: var(--verde-oscuro); }
+
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 3.4rem;
+    }
+    .cat-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--texto);
+      background: #ffffff;
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--verde);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-top-color 0.2s ease;
+    }
+    .cat-card:hover { transform: translateY(-4px); border-top-color: var(--amarillo); }
+    .cat-foto { width: 100%; height: 155px; object-fit: contain; background: var(--crema); display: block; padding: 0.6rem; }
+    .cat-cuerpo { padding: 1.35rem; }
+    .cat-num { font-size: 0.85rem; font-weight: 900; color: var(--dorado); margin-bottom: 0.3rem; }
+    .cat-card h3 { color: var(--verde-oscuro); font-size: 1.22rem; margin-bottom: 0.35rem; }
+    .cat-card p { color: #555; font-size: 0.92rem; }
+
+    .cierre-box {
+      background: var(--crema);
+      border: 1px solid #ede6d6;
+      border-radius: 16px;
+      padding: 2.6rem 1.5rem;
+      text-align: center;
+    }
+    .cierre-box .kicker { font-size: 0.76rem; letter-spacing: 2.6px; text-transform: uppercase; color: #8c6d23; font-weight: 700; margin-bottom: 0.45rem; }
+    .cierre-box h2 { font-family: Georgia, "Times New Roman", serif; font-size: 2.05rem; color: var(--verde-oscuro); margin-bottom: 0.65rem; }
+    .cierre-box p { max-width: 580px; margin: 0 auto 1.4rem; color: #4f5550; }
+    .marca-cierre { font-family: Georgia, serif; font-weight: 700; color: var(--verde-oscuro); font-size: 1.15rem; margin-bottom: 1.2rem; }
+    .btn-cta { display: inline-block; background: var(--verde); color: #ffffff; text-decoration: none; font-weight: 800; padding: 0.82rem 1.55rem; border-radius: 10px; }
+    .btn-cta:hover { background: var(--verde-oscuro); }
+
+    footer { background: var(--verde-oscuro); color: #ffffff; text-align: center; padding: 1.6rem; font-size: 0.9rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="marca" href="index.html" target="_self">
+        <img src="img/mini.png" alt="FertiMarket" onerror="this.style.display='none'">
+        <div><strong>FERTIMARKET</strong><small>Tu tienda de barrio</small></div>
+      </a>
+      <nav>
+        <a href="index.html" target="_self">Inicio</a>
+        <div class="dropdown" id="dd-prod">
+          <button class="drop-btn" type="button" onclick="toggleDD(event)">Productos ▾</button>
+          <div class="dropdown-menu">
+            <a href="productos.html" target="_self">Ver todo</a>
+            <a href="bebidas.html" target="_self">Bebidas</a>
+            <a href="abarrotes.html" target="_self">Abarrotes</a>
+            <a href="limpieza.html" target="_self">Limpieza</a>
+            <a href="higiene.html" target="_self">Higiene</a>
+          </div>
+        </div>
+        <a href="servicios.html" target="_self">Servicios</a>
+        <a href="promociones.html" target="_self">Promociones</a>
+        <a href="nosotros.html" target="_self">Nosotros</a>
+        <a href="galeria.html" target="_self" class="activo">Galería</a>
+        <a href="index.html#contacto" target="_self">Contacto</a>
+      </nav>
+      <a href="carrito.html" target="_self" class="btn-carrito">Carrito (<span id="contador-carrito">0</span>)</a>
+    </div>
+  </header>
+
+  <section class="hero-gal">
+    <span class="eyebrow">Descubre nuestra variedad</span>
+    <h1>Galería FERTIMARKET</h1>
+  </section>
+
+  <main>
+    <section class="intro-box">
+      <div class="kicker">Conoce FertiMarket</div>
+      <h2>Un espacio lleno de variedad</h2>
+      <div class="linea-dorada"></div>
+      <p>Cada rincón de nuestra tienda en Sector Fertisa está pensado para ofrecerte productos que forman parte de tu día a día. Conoce nuestras categorías y descubre todo lo que puedes encontrar en FERTIMARKET.</p>
+      <div class="sello">
+        <strong>FM.</strong>
+        <span>Tu tienda de barrio</span>
+        <small>Variedad, cercanía y atención para todos los días.</small>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div class="kicker">Un recorrido por nuestra tienda</div>
+        <h2>Nuestras categorías</h2>
+      </div>
+      <div class="cats-grid">
+        <a class="cat-card" href="bebidas.html" target="_self">
+          <img class="cat-foto" src="img/cocacola.jpg" alt="Bebidas" onerror="this.style.display='none'">
+          <div class="cat-cuerpo">
+            <div class="cat-num">01</div>
+            <h3>Bebidas</h3>
+            <p>Gaseosas, aguas, cervezas, jugos y energizantes para refrescarte en cualquier momento.</p>
+          </div>
+        </a>
+        <a class="cat-card" href="abarrotes.html" target="_self">
+          <img class="cat-foto" src="img/arroz.jpg" alt="Abarrotes" onerror="this.style.display='none'">
+          <div class="cat-cuerpo">
+            <div class="cat-num">02</div>
+            <h3>Abarrotes</h3>
+            <p>Arroz, aceite, granos, conservas y desayunos esenciales para la despensa familiar.</p>
+          </div>
+        </a>
+        <a class="cat-card" href="limpieza.html" target="_self">
+          <img class="cat-foto" src="img/cloro.jpg" alt="Limpieza" onerror="this.style.display='none'">
+          <div class="cat-cuerpo">
+            <div class="cat-num">03</div>
+            <h3>Limpieza</h3>
+            <p>Cloro, desinfectantes, detergentes y artículos prácticos para el hogar.</p>
+          </div>
+        </a>
+        <a class="cat-card" href="higiene.html" target="_self">
+          <img class="cat-foto" src="img/shampoo.jpg" alt="Higiene" onerror="this.style.display='none'">
+          <div class="cat-cuerpo">
+            <div class="cat-num">04</div>
+            <h3>Higiene</h3>
+            <p>Cuidado diario, aseo personal y protección para toda la familia.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="cierre-box">
+      <div class="kicker">FertiMarket · Tu tienda de confianza</div>
+      <h2>Siempre cerca de ti</h2>
+      <p>Gracias por formar parte de nuestra historia. Seguimos trabajando para ofrecerte variedad, calidad y una atención cercana.</p>
+      <div class="marca-cierre">FERTIMARKET — Sector Fertisa, Guayaquil</div>
+      <a class="btn-cta" href="productos.html" target="_self">Ir al catálogo completo →</a>
+    </section>
+  </main>
+
+  <footer>© 2026 FERTIMARKET | Todos los derechos reservados</footer>
+
+  <script>
+    const c = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+    document.getElementById('contador-carrito').textContent = c.reduce((a, b) => a + (parseInt(b.cantidad || 1, 10)), 0);
+    function toggleDD(e) { e.stopPropagation(); document.getElementById('dd-prod').classList.toggle('open'); }
+    document.addEventListener('click', () => document.getElementById('dd-prod').classList.remove('open'));
+  </script>
+</body>
+</html>

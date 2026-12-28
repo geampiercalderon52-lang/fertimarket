@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FERTIMARKET | Promociones</title>
+  <style>
+    :root {
+      --verde: #1e7a3e;
+      --verde-oscuro: #145a2c;
+      --verde-claro: #28964e;
+      --amarillo: #f4c430;
+      --rojo: #d6001c;
+      --fondo: #f7faf7;
+      --crema: #fbf8f1;
+      --texto: #222222;
+      --borde: #dce8df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.6; }
+
+    header { position: sticky; top: 0; z-index: 60; background: #ffffff; border-bottom: 1px solid var(--borde); }
+    .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--verde-oscuro); }
+    .marca img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
+    .marca strong { font-size: 1.15rem; letter-spacing: 0.6px; display: block; line-height: 1.1; }
+    .marca small { font-size: 0.75rem; color: #555; }
+
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    nav > a, .drop-btn { color: var(--texto); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: transparent; border: none; cursor: pointer; }
+    nav > a:hover, nav > a.activo, .drop-btn:hover { background: #eaf4ed; color: var(--verde-oscuro); }
+    .dropdown { position: relative; }
+    .dropdown-menu { display: none; position: absolute; top: 110%; left: 0; min-width: 190px; background: #ffffff; border: 1px solid var(--borde); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.12); }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; padding: 8px 12px; color: var(--verde-oscuro); text-decoration: none; font-weight: 600; border-radius: 7px; font-size: 0.9rem; }
+    .dropdown-menu a:hover { background: #eef7f0; }
+
+    .btn-carrito { background: var(--amarillo); color: var(--verde-oscuro); text-decoration: none; font-weight: 800; padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
+
+    .hero-promo {
+      background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde) 65%, var(--verde-claro) 100%);
+      color: #ffffff;
+      padding: 3.3rem 1.5rem;
+    }
+    .hero-promo-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--amarillo); font-weight: 800; margin-bottom: 0.45rem; }
+    .hero-promo h1 { font-family: Georgia, serif; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.15; margin-bottom: 0.4rem; }
+    .hero-promo p { opacity: 0.95; max-width: 600px; }
+    .pill-vigencia { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); color: #fff; font-weight: 700; padding: 0.7rem 1.2rem; border-radius: 999px; font-size: 0.9rem; }
+
+    main { max-width: 1140px; margin: 0 auto; padding: 2.8rem 1.5rem; }
+
+    .sec-head { margin-bottom: 1.2rem; }
+    .sec-head .kicker { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); font-weight: 800; }
+    .sec-head h2 { font-family: Georgia, serif; color: var(--verde-oscuro); font-size: 1.8rem; }
+
+    .cats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+    .cat-card { display: block; text-decoration: none; color: var(--texto); background: #ffffff; border: 1px solid var(--borde); border-top: 4px solid var(--verde); border-radius: 12px; padding: 1.35rem; transition: transform 0.2s ease, border-top-color 0.2s ease; }
+    .cat-card:hover { transform: translateY(-4px); border-top-color: var(--amarillo); }
+    .cat-num { font-size: 0.85rem; font-weight: 900; color: var(--verde); margin-bottom: 0.3rem; }
+    .cat-card h3 { color: var(--verde-oscuro); margin-bottom: 0.3rem; }
+    .cat-card p { color: #555; font-size: 0.92rem; }
+
+    .ofertas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1.1rem; }
+    .oferta-card { background: #ffffff; border: 1px solid var(--borde); border-top: 4px solid var(--amarillo); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem; }
+    .oferta-card img { width: 100%; height: 125px; object-fit: contain; }
+    .oferta-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .oferta-card h3 { color: var(--verde-oscuro); font-size: 1.05rem; }
+    .badge { background: var(--rojo); color: #fff; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .precios { display: flex; align-items: baseline; gap: 0.5rem; }
+    .precio-now { font-size: 1.45rem; font-weight: 900; color: #222; }
+    .precio-old { font-size: 0.88rem; color: #666; }
+    .btn-add { width: 100%; background: var(--verde); color: #fff; border: none; padding: 0.65rem; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    .btn-add:hover { background: var(--verde-oscuro); }
+
+    .aviso-box { margin-top: 2.8rem; background: var(--crema); border: 1px solid #ede6d6; border-radius: 14px; padding: 1.6rem; text-align: center; }
+    .aviso-box p { color: #4f5550; margin-bottom: 0.9rem; }
+    .btn-link { display: inline-block; background: var(--amarillo); color: var(--verde-oscuro); text-decoration: none; font-weight: 800; padding: 0.7rem 1.3rem; border-radius: 9px; }
+
+    footer { background: var(--verde-oscuro); color: #ffffff; text-align: center; padding: 1.6rem; font-size: 0.9rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="marca" href="index.html">
+        <img src="img/mini.png" alt="FertiMarket" onerror="this.style.display='none'">
+        <div><strong>FERTIMARKET</strong><small>Tu tienda de barrio</small></div>
+      </a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <div class="dropdown" id="dd-prod">
+          <button class="drop-btn" type="button" onclick="toggleDD(event)">Productos ▾</button>
+          <div class="dropdown-menu">
+            <a href="productos.html">Ver todo</a>
+            <a href="bebidas.html">Bebidas</a>
+            <a href="abarrotes.html">Abarrotes</a>
+            <a href="limpieza.html">Limpieza</a>
+            <a href="higiene.html">Higiene</a>
+			
+          </div>
+        </div>
+        <a href="servicios.html">Servicios</a>
+        <a href="promociones.html" class="activo">Promociones</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="galeria.html">Galería</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a href="carrito.html" class="btn-carrito">Carrito (<span id="contador-carrito">0</span>)</a>
+    </div>
+  </header>
+
+  <section class="hero-promo">
+    <div class="hero-promo-inner">
+      <div>
+        <span class="eyebrow">Ofertas vigentes</span>
+        <h1>Promociones FERTIMARKET</h1>
+        <p>Descuentos del 20% en categorías seleccionadas y productos destacados para tu despensa diaria.</p>
+      </div>
+      <div class="pill-vigencia">Válido hasta 3-1-2027</div>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="sec-head">
+        <div class="kicker">Categorías en oferta</div>
+        <h2>Elige tu pasillo</h2>
+      </div>
+      <div class="cats-grid">
+        <a class="cat-card" href="bebidas.html"><div class="cat-num">01</div><h3>Bebidas</h3><p>Gaseosas, aguas, cervezas, jugos y energizantes.</p></a>
+        <a class="cat-card" href="abarrotes.html"><div class="cat-num">02</div><h3>Abarrotes</h3><p>Arroz, aceite, granos, conservas y desayunos.</p></a>
+        <a class="cat-card" href="limpieza.html"><div class="cat-num">03</div><h3>Limpieza</h3><p>Cloro, detergentes, suavizantes y hogar.</p></a>
+        <a class="cat-card" href="higiene.html"><div class="cat-num">04</div><h3>Higiene</h3><p>Cuidado diario, aseo personal y protección.</p></a>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div class="kicker">Destacados de la semana</div>
+        <h2>Productos con -20%</h2>
+      </div>
+      <div class="ofertas-grid">
+        <article class="oferta-card">
+          <img src="img/cocacola.jpg" alt="Coca-Cola" onerror="this.style.display='none'">
+          <div class="oferta-top"><h3>Coca-Cola</h3><span class="badge">-20%</span></div>
+          <div class="precios"><span class="precio-now">$1.20</span><s class="precio-old">$1.50</s></div>
+          <button class="btn-add" onclick="agregarPromo('Coca-Cola', '1.20')">Agregar al carrito</button>
+        </article>
+        <article class="oferta-card">
+          <img src="img/arroz.jpg" alt="Arroz" onerror="this.style.display='none'">
+          <div class="oferta-top"><h3>Arroz</h3><span class="badge">-20%</span></div>
+          <div class="precios"><span class="precio-now">$1.40</span><s class="precio-old">$1.75</s></div>
+          <button class="btn-add" onclick="agregarPromo('Arroz', '1.40')">Agregar al carrito</button>
+        </article>
+        <article class="oferta-card">
+          <img src="img/cloro.jpg" alt="Cloro" onerror="this.style.display='none'">
+          <div class="oferta-top"><h3>Cloro</h3><span class="badge">-20%</span></div>
+          <div class="precios"><span class="precio-now">$1.20</span><s class="precio-old">$1.50</s></div>
+          <button class="btn-add" onclick="agregarPromo('Cloro', '1.20')">Agregar al carrito</button>
+        </article>
+        <article class="oferta-card">
+          <img src="img/shampoo.jpg" alt="Shampoo" onerror="this.style.display='none'">
+          <div class="oferta-top"><h3>Shampoo</h3><span class="badge">-20%</span></div>
+          <div class="precios"><span class="precio-now">$3.60</span><s class="precio-old">$4.50</s></div>
+          <button class="btn-add" onclick="agregarPromo('Shampoo', '3.60')">Agregar al carrito</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="aviso-box">
+      <p>¿Buscas más marcas o presentaciones? Revisa el catálogo completo con precios de oferta aplicados.</p>
+      <a class="btn-link" href="productos.html">Ver todos los productos →</a>
+    </section>
+  </main>
+
+  <footer>© 2026 FERTIMARKET | Todos los derechos reservados</footer>
+
+  <script>
+    function actualizarContador() {
+      const c = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+      document.getElementById('contador-carrito').textContent = c.reduce((a, b) => a + (parseInt(b.cantidad || 1, 10)), 0);
+    }
+    function agregarPromo(nombre, precio) {
+      const carrito = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+      const i = carrito.findIndex(p => p.nombre === nombre);
+      if (i >= 0) carrito[i].cantidad = (parseInt(carrito[i].cantidad || 1, 10)) + 1;
+      else carrito.push({ nombre, precio, cantidad: 1 });
+      localStorage.setItem('fertimarket_carrito', JSON.stringify(carrito));
+      window.location.href = 'carrito.html';
+    }
+    function toggleDD(e) { e.stopPropagation(); document.getElementById('dd-prod').classList.toggle('open'); }
+    document.addEventListener('click', () => document.getElementById('dd-prod').classList.remove('open'));
+    actualizarContador();
+  </script>
+</body>
+</html>

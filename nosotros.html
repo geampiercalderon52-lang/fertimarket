@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FERTIMARKET | Nosotros</title>
+  <style>
+    :root { --verde: #1e7a3e; --verde-oscuro: #145a2c; --amarillo: #f4c430; --fondo: #fbf8f1; --texto: #222222; --borde: #ede6d6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.6; }
+
+    header { position: sticky; top: 0; z-index: 60; background: #ffffff; border-bottom: 1px solid #dce8df; }
+    .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--verde-oscuro); }
+    .marca img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
+    .marca strong { font-size: 1.15rem; letter-spacing: 0.6px; display: block; line-height: 1.1; }
+    .marca small { font-size: 0.75rem; color: #555; }
+
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    nav > a, .drop-btn { color: var(--texto); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: transparent; border: none; cursor: pointer; }
+    nav > a:hover, nav > a.activo, .drop-btn:hover { background: #eaf4ed; color: var(--verde-oscuro); }
+    .dropdown { position: relative; }
+    .dropdown-menu { display: none; position: absolute; top: 110%; left: 0; min-width: 190px; background: #ffffff; border: 1px solid #dce8df; border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.12); }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; padding: 8px 12px; color: var(--verde-oscuro); text-decoration: none; font-weight: 600; border-radius: 7px; font-size: 0.9rem; }
+    .dropdown-menu a:hover { background: #eef7f0; }
+
+    .btn-carrito { background: var(--amarillo); color: var(--verde-oscuro); text-decoration: none; font-weight: 800; padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
+
+    .nosotros-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 4.2rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+    .nosotros-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #8c6d23;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .nosotros-wrap h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      color: var(--verde-oscuro);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 1.1rem;
+    }
+    .nosotros-wrap h1 span {
+      color: #c9971c;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .nosotros-linea {
+      width: 68px;
+      height: 3px;
+      background: #d4a024;
+      margin: 0 auto 1.6rem;
+      border-radius: 99px;
+    }
+    .nosotros-wrap p {
+      max-width: 660px;
+      margin: 0 auto 2.4rem;
+      color: #4f5550;
+      font-size: 1.04rem;
+      line-height: 1.8;
+    }
+    .nosotros-foto {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #d4a024;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      background: #ffffff;
+    }
+    .nosotros-foto img {
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      display: block;
+    }
+
+    footer { background: var(--verde-oscuro); color: #ffffff; text-align: center; padding: 1.6rem; font-size: 0.9rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="marca" href="index.html">
+        <img src="img/mini.png" alt="FertiMarket" onerror="this.style.display='none'">
+        <div><strong>FERTIMARKET</strong><small>Tu tienda de barrio</small></div>
+      </a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <div class="dropdown" id="dd-prod">
+          <button class="drop-btn" type="button" onclick="toggleDD(event)">Productos ▾</button>
+          <div class="dropdown-menu">
+            <a href="productos.html">Ver todo</a>
+            <a href="bebidas.html">Bebidas</a>
+            <a href="abarrotes.html">Abarrotes</a>
+            <a href="limpieza.html">Limpieza</a>
+            <a href="higiene.html">Higiene</a>
+          </div>
+        </div>
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#promociones">Promociones</a>
+        <a href="nosotros.html" class="activo">Nosotros</a>
+        <a href="index.html#galeria">Galería</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a href="carrito.html" class="btn-carrito">Carrito (<span id="contador-carrito">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="nosotros-wrap">
+    <div class="nosotros-eyebrow">Conócenos</div>
+    <h1>Somos parte de <span>tu comunidad</span></h1>
+    <div class="nosotros-linea"></div>
+    <p>
+      FERTIMARKET es una tienda de barrio en Sector Fertisa, Guayaquil, creada para ofrecer a sus clientes productos variados, atención cercana y un ambiente de confianza. Nuestro compromiso es brindar un servicio de calidad, facilitando las compras diarias de las familias de nuestra comunidad.
+    </p>
+    <div class="nosotros-foto">
+      <img src="img/tienda.jpg" alt="Interior de FertiMarket" onerror="this.style.display='none'">
+    </div>
+  </main>
+
+  <footer>© 2026 FERTIMARKET | Todos los derechos reservados</footer>
+
+  <script>
+    const c = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+    document.getElementById('contador-carrito').textContent = c.reduce((a, b) => a + (parseInt(b.cantidad || 1, 10)), 0);
+    function toggleDD(e) { e.stopPropagation(); document.getElementById('dd-prod').classList.toggle('open'); }
+    document.addEventListener('click', () => document.getElementById('dd-prod').classList.remove('open'));
+  </script>
+</body>
+</html>

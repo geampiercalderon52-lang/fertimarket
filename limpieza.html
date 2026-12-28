@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FERTIMARKET | Limpieza</title>
+  <style>
+    :root { --verde: #1e7a3e; --verde-oscuro: #145a2c; --amarillo: #f4c430; --rojo: #d6001c; --fondo: #f7faf7; --texto: #222222; --borde: #dce8df; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.5; }
+    header { position: sticky; top: 0; z-index: 60; background: #ffffff; border-bottom: 1px solid var(--borde); }
+    .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--verde-oscuro); }
+    .marca img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
+    .marca strong { font-size: 1.15rem; letter-spacing: 0.6px; display: block; line-height: 1.1; }
+    .marca small { font-size: 0.75rem; color: #555; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    nav > a, .drop-btn { color: var(--texto); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: transparent; border: none; cursor: pointer; }
+    nav > a:hover, nav > a.activo, .drop-btn:hover { background: #eaf4ed; color: var(--verde-oscuro); }
+    .dropdown { position: relative; }
+    .dropdown-menu { display: none; position: absolute; top: 110%; left: 0; min-width: 190px; background: #ffffff; border: 1px solid var(--borde); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.12); }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; padding: 8px 12px; color: var(--verde-oscuro); text-decoration: none; font-weight: 600; border-radius: 7px; font-size: 0.9rem; }
+    .dropdown-menu a:hover { background: #eef7f0; }
+    .btn-carrito { background: var(--amarillo); color: var(--verde-oscuro); text-decoration: none; font-weight: 800; padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
+    main { max-width: 1180px; margin: 2rem auto; padding: 0 1.5rem; }
+    .sec-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); font-weight: 800; }
+    h1 { color: var(--verde-oscuro); margin-bottom: 0.4rem; }
+    h2 { color: var(--verde-oscuro); border-left: 4px solid var(--amarillo); padding-left: 10px; margin: 2rem 0 1rem; font-size: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1.1rem; }
+    .producto { background: #ffffff; border: 1px solid var(--borde); border-top: 4px solid var(--verde); border-radius: 12px; padding: 1rem; cursor: pointer; transition: transform 0.2s ease; }
+    .producto:hover { transform: translateY(-4px); border-top-color: var(--amarillo); }
+    .producto img { width: 100%; height: 135px; object-fit: contain; margin-bottom: 0.6rem; }
+    .producto h3 { color: var(--verde); font-size: 1.05rem; text-align: center; margin-bottom: 0.4rem; }
+    .oferta-linea { display: flex; align-items: center; gap: 6px; }
+    .oferta-txt { color: var(--rojo); font-size: 0.85rem; font-weight: 700; }
+    .badge-desc { background: var(--rojo); color: #fff; font-size: 0.76rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+    .precio-actual { font-size: 1.55rem; font-weight: 900; color: #222; }
+    .precio-normal, .vigencia, .disponible { font-size: 0.76rem; color: #555; }
+    footer { background: var(--verde-oscuro); color: #ffffff; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="marca" href="index.html">
+        <img src="img/mini.png" alt="FertiMarket" onerror="this.style.display='none'">
+        <div><strong>FERTIMARKET</strong><small>Tu tienda de barrio</small></div>
+      </a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <div class="dropdown" id="dd-prod">
+          <button class="drop-btn" type="button" onclick="toggleDD(event)">Productos ▾</button>
+          <div class="dropdown-menu">
+            <a href="productos.html">Ver todo</a>
+            <a href="bebidas.html">Bebidas</a>
+            <a href="abarrotes.html">Abarrotes</a>
+            <a href="limpieza.html">Limpieza</a>
+            <a href="higiene.html">Higiene</a>
+          </div>
+        </div>
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#promociones">Promociones</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#galeria">Galería</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a href="carrito.html" class="btn-carrito">Carrito (<span id="contador-carrito">0</span>)</a>
+    </div>
+  </header>
+  <main>
+    <div class="sec-label">03 · Categoría</div>
+    <h1>Limpieza</h1>
+    <p>Haz clic en cualquier producto para sumarlo al carrito y abrirlo.</p>
+
+    <h2>1. Hogar y superficies</h2>
+    <section class="grid">
+      <div class="producto" data-nombre="Cloro" data-precio="1.20" data-normal="1.50" data-desc="20%"><img src="img/cloro.jpg" alt="Cloro" onerror="this.style.display='none'"><h3>Cloro</h3></div>
+      <div class="producto" data-nombre="Desinfectante" data-precio="1.80" data-normal="2.25" data-desc="20%"><img src="img/desinfectante.jpg" alt="Desinfectante" onerror="this.style.display='none'"><h3>Desinfectante</h3></div>
+      <div class="producto" data-nombre="Lavavajillas" data-precio="1.60" data-normal="2.00" data-desc="20%"><img src="img/lavavajillas.jpg" alt="Lavavajillas" onerror="this.style.display='none'"><h3>Lavavajillas</h3></div>
+      <div class="producto" data-nombre="Limpiavidrios" data-precio="2.00" data-normal="2.50" data-desc="20%"><img src="img/limpiavidrios.jpg" alt="Limpiavidrios" onerror="this.style.display='none'"><h3>Limpiavidrios</h3></div>
+    </section>
+
+    <h2>2. Ropa y utensilios</h2>
+    <section class="grid">
+      <div class="producto" data-nombre="Suavizante" data-precio="2.40" data-normal="3.00" data-desc="20%"><img src="img/suavizante.jpg" alt="Suavizante" onerror="this.style.display='none'"><h3>Suavizante</h3></div>
+      <div class="producto" data-nombre="Jabón en polvo" data-precio="3.20" data-normal="4.00" data-desc="20%"><img src="img/jabon-polvo.jpg" alt="Jabón en polvo" onerror="this.style.display='none'"><h3>Jabón en polvo</h3></div>
+      <div class="producto" data-nombre="Fundas de basura" data-precio="1.44" data-normal="1.80" data-desc="20%"><img src="img/fundas-basura.jpg" alt="Fundas de basura" onerror="this.style.display='none'"><h3>Fundas de basura</h3></div>
+      <div class="producto" data-nombre="Esponjas" data-precio="0.80" data-normal="1.00" data-desc="20%"><img src="img/esponjas.jpg" alt="Esponjas" onerror="this.style.display='none'"><h3>Esponjas</h3></div>
+      <div class="producto" data-nombre="Escobas" data-precio="3.60" data-normal="4.50" data-desc="20%"><img src="img/escobas.jpg" alt="Escobas" onerror="this.style.display='none'"><h3>Escobas</h3></div>
+    </section>
+  </main>
+  <footer>© 2026 FERTIMARKET | Todos los derechos reservados</footer>
+  <script>
+    function toggleDD(e) { e.stopPropagation(); document.getElementById('dd-prod').classList.toggle('open'); }
+    document.addEventListener('click', () => document.getElementById('dd-prod').classList.remove('open'));
+    const paginaActual = 'limpieza.html';
+    localStorage.setItem('fertimarket_ultima_pagina', paginaActual);
+    const c = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+    document.getElementById('contador-carrito').textContent = c.reduce((a, b) => a + (parseInt(b.cantidad || 1, 10)), 0);
+    document.querySelectorAll('.producto').forEach(card => {
+      const nombre = card.dataset.nombre, precio = parseFloat(card.dataset.precio).toFixed(2), normal = parseFloat(card.dataset.normal).toFixed(2), desc = card.dataset.desc;
+      const d = document.createElement('div');
+      d.innerHTML = `<div class="oferta-linea"><span class="oferta-txt">Precio oferta</span><span class="badge-desc">-${desc}</span></div><div class="precio-actual">$${precio}</div><div class="precio-normal">Precio normal: <s>$${normal}</s></div><div class="vigencia">Válido hasta <strong>3-1-2027</strong></div><div class="disponible">Disponible en <strong>FertiMarket</strong></div>`;
+      card.appendChild(d);
+      card.addEventListener('click', () => {
+        localStorage.setItem('fertimarket_ultima_pagina', paginaActual);
+        const carrito = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+        const i = carrito.findIndex(p => p.nombre === nombre);
+        if (i >= 0) carrito[i].cantidad = (parseInt(carrito[i].cantidad || 1, 10)) + 1;
+        else carrito.push({ nombre, precio, cantidad: 1 });
+        localStorage.setItem('fertimarket_carrito', JSON.stringify(carrito));
+        window.location.href = 'carrito.html';
+      });
+    });
+  </script>
+</body>
+</html>

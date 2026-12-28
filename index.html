@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FERTIMARKET | Tienda de Barrio</title>
+  <style>
+    :root { --verde: #1e7a3e; --verde-oscuro: #145a2c; --verde-claro: #28964e; --amarillo: #f4c430; --fondo: #f7faf7; --texto: #222222; --borde: #dce8df; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.6; }
+    header { position: sticky; top: 0; z-index: 60; background: #ffffff; border-bottom: 1px solid var(--borde); }
+    .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--verde-oscuro); }
+    .marca img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
+    .marca strong { font-size: 1.15rem; letter-spacing: 0.6px; display: block; line-height: 1.1; }
+    .marca small { font-size: 0.75rem; color: #555; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    nav > a, .drop-btn { color: var(--texto); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: transparent; border: none; cursor: pointer; }
+    nav > a:hover, nav > a.activo, .drop-btn:hover { background: #eaf4ed; color: var(--verde-oscuro); }
+    .dropdown { position: relative; }
+    .dropdown-menu { display: none; position: absolute; top: 110%; left: 0; min-width: 190px; background: #ffffff; border: 1px solid var(--borde); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.12); }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; padding: 8px 12px; color: var(--verde-oscuro); text-decoration: none; font-weight: 600; border-radius: 7px; font-size: 0.9rem; }
+    .dropdown-menu a:hover { background: #eef7f0; }
+    .btn-carrito { background: var(--amarillo); color: var(--verde-oscuro); text-decoration: none; font-weight: 800; padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
+    .cinta { width: 100%; background: var(--verde-oscuro); color: #ffffff; overflow: hidden; white-space: nowrap; font-size: 0.82rem; letter-spacing: 1.5px; padding: 0.55rem 0; }
+    .cinta-track { display: inline-flex; gap: 2rem; animation: cinta 26s linear infinite; }
+    @keyframes cinta { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .hero { background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde) 60%, var(--verde-claro) 100%); color: #ffffff; padding: 4.2rem 1.5rem; }
+    .hero-inner { max-width: 960px; margin: 0 auto; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 999px; margin-bottom: 1rem; color: var(--amarillo); font-weight: 700; }
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.12; margin-bottom: 1rem; }
+    .hero p { max-width: 640px; opacity: 0.95; margin-bottom: 1.6rem; }
+    .hero-cta { display: inline-block; background: var(--amarillo); color: var(--verde-oscuro); text-decoration: none; font-weight: 800; padding: 0.85rem 1.5rem; border-radius: 10px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .seccion { margin-bottom: 3.4rem; }
+    .sec-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); font-weight: 800; margin-bottom: 0.35rem; }
+    .seccion h2 { font-size: 1.85rem; color: var(--verde-oscuro); margin-bottom: 0.8rem; }
+    .lead { max-width: 720px; color: #444; }
+    .link-btn { display: inline-block; margin-top: 0.9rem; color: var(--verde-oscuro); font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--amarillo); padding-bottom: 2px; }
+    .cats-lista { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    .cat-item { display: block; text-decoration: none; color: var(--texto); background: #ffffff; border: 1px solid var(--borde); border-top: 4px solid var(--verde); border-radius: 12px; padding: 1.35rem; transition: transform 0.2s ease; }
+    .cat-item:hover { transform: translateY(-4px); border-top-color: var(--amarillo); }
+    .num { font-size: 0.85rem; font-weight: 900; color: var(--verde); margin-bottom: 0.35rem; }
+    .cat-item h3 { color: var(--verde-oscuro); margin-bottom: 0.35rem; }
+    .galeria-grid { margin-top: 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .foto-box { background: #ffffff; border: 1px solid var(--borde); border-radius: 12px; padding: 0.9rem; text-align: center; }
+    .foto-box img { width: 100%; height: 140px; object-fit: contain; margin-bottom: 0.5rem; }
+    .visitanos-grid { margin-top: 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .info-box { background: #ffffff; border: 1px solid var(--borde); border-radius: 12px; padding: 1.3rem; }
+    .info-box h3 { color: var(--verde-oscuro); margin-bottom: 0.35rem; font-size: 1.05rem; }
+    footer { background: var(--verde-oscuro); color: #ffffff; text-align: center; padding: 1.6rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="marca" href="index.html">
+        <img src="img/mini.png" alt="FertiMarket" onerror="this.style.display='none'">
+        <div><strong>FERTIMARKET</strong><small>Tu tienda de barrio</small></div>
+      </a>
+      <nav>
+        <a href="index.html" class="activo">Inicio</a>
+        <div class="dropdown" id="dd-prod">
+          <button class="drop-btn" type="button" onclick="toggleDD(event)">Productos ▾</button>
+          <div class="dropdown-menu">
+            <a href="productos.html">Ver todo</a>
+            <a href="bebidas.html">Bebidas</a>
+            <a href="abarrotes.html">Abarrotes</a>
+            <a href="limpieza.html">Limpieza</a>
+            <a href="higiene.html">Higiene</a>
+          </div>
+        </div>
+        <a href="servicios.html">Servicios</a>
+        <a href="promociones.html" onclick="window.location.href='promociones.html'; return false;">Promociones</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="galeria.html">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="carrito.html" class="btn-carrito">Carrito (<span id="contador-carrito">0</span>)</a>
+    </div>
+    <div class="cinta">
+      <div class="cinta-track">
+        <span>FERTIMARKET · CALIDAD · VARIEDAD · BUENA ATENCIÓN · SECTOR FERTISA ·</span>
+        <span>FERTIMARKET · CALIDAD · VARIEDAD · BUENA ATENCIÓN · SECTOR FERTISA ·</span>
+        <span>FERTIMARKET · CALIDAD · VARIEDAD · BUENA ATENCIÓN · SECTOR FERTISA ·</span>
+        <span>FERTIMARKET · CALIDAD · VARIEDAD · BUENA ATENCIÓN · SECTOR FERTISA ·</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Bienvenidos a FertiMarket</span>
+      <h1>Todo lo que necesitas, cerca de ti.</h1>
+      <p>Un espacio pensado para nuestra comunidad, con variedad de productos, ofertas vigentes y atención cercana en Sector Fertisa, Guayaquil.</p>
+      <a href="productos.html" class="hero-cta">Explorar categorías →</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="seccion">
+      <div class="sec-label">Promociones</div>
+      <h2>Nuestras categorías en oferta</h2>
+      <div class="cats-lista">
+        <a class="cat-item" href="bebidas.html"><div class="num">01</div><h3>Bebidas</h3><p>Gaseosas, aguas, cervezas, jugos y energizantes.</p></a>
+        <a class="cat-item" href="abarrotes.html"><div class="num">02</div><h3>Abarrotes</h3><p>Arroz, aceite, granos, conservas y desayunos.</p></a>
+        <a class="cat-item" href="limpieza.html"><div class="num">03</div><h3>Limpieza</h3><p>Cloro, detergentes, suavizantes y hogar.</p></a>
+        <a class="cat-item" href="higiene.html"><div class="num">04</div><h3>Higiene</h3><p>Cuidado diario, aseo personal y protección.</p></a>
+      </div>
+      <a class="link-btn" href="promociones.html">Ver todas las promociones →</a>
+    </section>
+
+    <section class="seccion">
+      <div class="sec-label">Servicios</div>
+      <h2>Cerca de nuestra comunidad</h2>
+      <p class="lead">Pedido rápido en carrito, retiro en local Sector Fertisa, entrega a domicilio y pagos en efectivo, transferencia o tarjeta simulada.</p>
+      <a class="link-btn" href="servicios.html">Ver detalle de servicios →</a>
+    </section>
+
+    <section class="seccion">
+      <div class="sec-label">Galería</div>
+      <h2>Lo que encuentras en percha</h2>
+      <div class="galeria-grid">
+        <div class="foto-box"><img src="img/cocacola.jpg" alt="Bebidas" onerror="this.style.display='none'"><strong>Bebidas</strong></div>
+        <div class="foto-box"><img src="img/arroz.jpg" alt="Abarrotes" onerror="this.style.display='none'"><strong>Abarrotes</strong></div>
+        <div class="foto-box"><img src="img/cloro.jpg" alt="Limpieza" onerror="this.style.display='none'"><strong>Limpieza</strong></div>
+        <div class="foto-box"><img src="img/shampoo.jpg" alt="Higiene" onerror="this.style.display='none'"><strong>Higiene</strong></div>
+      </div>
+      <a class="link-btn" href="galeria.html">Ver galería completa →</a>
+    </section>
+
+    <section class="seccion" id="contacto">
+      <div class="sec-label">Contacto</div>
+      <h2>Visítanos</h2>
+      <div class="visitanos-grid">
+        <div class="info-box"><h3>Horario de atención</h3><p>Todos los días<br>06:00 a 23:00</p></div>
+        <div class="info-box"><h3>Ubicación</h3><p>Sector Fertisa<br>Guayaquil, Ecuador</p></div>
+        <div class="info-box"><h3>FERTIMARKET</h3><p>Tu tienda de confianza<br>Calidad, variedad y buena atención.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 FERTIMARKET | Todos los derechos reservados</footer>
+
+  <script>
+    const c = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+    document.getElementById('contador-carrito').textContent = c.reduce((a, b) => a + (parseInt(b.cantidad || 1, 10)), 0);
+    function toggleDD(e) { e.stopPropagation(); document.getElementById('dd-prod').classList.toggle('open'); }
+    document.addEventListener('click', () => document.getElementById('dd-prod').classList.remove('open'));
+  </script>
+</body>
+</html>

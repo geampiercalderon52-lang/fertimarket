@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FERTIMARKET | Bebidas</title>
+  <style>
+    :root { --verde: #1e7a3e; --verde-oscuro: #145a2c; --amarillo: #f4c430; --rojo: #d6001c; --fondo: #f7faf7; --texto: #222222; --borde: #dce8df; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.5; }
+    header { position: sticky; top: 0; z-index: 60; background: #ffffff; border-bottom: 1px solid var(--borde); }
+    .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--verde-oscuro); }
+    .marca img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
+    .marca strong { font-size: 1.15rem; letter-spacing: 0.6px; display: block; line-height: 1.1; }
+    .marca small { font-size: 0.75rem; color: #555; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    nav > a, .drop-btn { color: var(--texto); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: transparent; border: none; cursor: pointer; }
+    nav > a:hover, nav > a.activo, .drop-btn:hover { background: #eaf4ed; color: var(--verde-oscuro); }
+    .dropdown { position: relative; }
+    .dropdown-menu { display: none; position: absolute; top: 110%; left: 0; min-width: 190px; background: #ffffff; border: 1px solid var(--borde); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.12); }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; padding: 8px 12px; color: var(--verde-oscuro); text-decoration: none; font-weight: 600; border-radius: 7px; font-size: 0.9rem; }
+    .dropdown-menu a:hover { background: #eef7f0; }
+    .btn-carrito { background: var(--amarillo); color: var(--verde-oscuro); text-decoration: none; font-weight: 800; padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
+    main { max-width: 1180px; margin: 2rem auto; padding: 0 1.5rem; }
+    .sec-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); font-weight: 800; }
+    h1 { color: var(--verde-oscuro); margin-bottom: 0.4rem; }
+    h2 { color: var(--verde-oscuro); border-left: 4px solid var(--amarillo); padding-left: 10px; margin: 2rem 0 1rem; font-size: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1.1rem; }
+    .producto { background: #ffffff; border: 1px solid var(--borde); border-top: 4px solid var(--verde); border-radius: 12px; padding: 1rem; cursor: pointer; transition: transform 0.2s ease; }
+    .producto:hover { transform: translateY(-4px); border-top-color: var(--amarillo); }
+    .producto img { width: 100%; height: 135px; object-fit: contain; margin-bottom: 0.6rem; }
+    .producto h3 { color: var(--verde); font-size: 1.05rem; text-align: center; margin-bottom: 0.4rem; }
+    .oferta-linea { display: flex; align-items: center; gap: 6px; }
+    .oferta-txt { color: var(--rojo); font-size: 0.85rem; font-weight: 700; }
+    .badge-desc { background: var(--rojo); color: #fff; font-size: 0.76rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+    .precio-actual { font-size: 1.55rem; font-weight: 900; color: #222; }
+    .precio-normal, .vigencia, .disponible { font-size: 0.76rem; color: #555; }
+    footer { background: var(--verde-oscuro); color: #ffffff; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="marca" href="index.html">
+        <img src="img/mini.png" alt="FertiMarket" onerror="this.style.display='none'">
+        <div><strong>FERTIMARKET</strong><small>Tu tienda de barrio</small></div>
+      </a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <div class="dropdown" id="dd-prod">
+          <button class="drop-btn" type="button" onclick="toggleDD(event)">Productos ▾</button>
+          <div class="dropdown-menu">
+            <a href="productos.html">Ver todo</a>
+            <a href="bebidas.html">Bebidas</a>
+            <a href="abarrotes.html">Abarrotes</a>
+            <a href="limpieza.html">Limpieza</a>
+            <a href="higiene.html">Higiene</a>
+          </div>
+        </div>
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#promociones">Promociones</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#galeria">Galería</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a href="carrito.html" class="btn-carrito">Carrito (<span id="contador-carrito">0</span>)</a>
+    </div>
+  </header>
+  <main>
+    <div class="sec-label">01 · Categoría</div>
+    <h1>Bebidas</h1>
+    <p>Haz clic en cualquier producto para sumarlo al carrito y abrirlo.</p>
+
+    <h2>1. Gaseosas y bebidas carbonatadas</h2>
+    <section class="grid">
+      <div class="producto" data-nombre="Coca-Cola" data-precio="1.20" data-normal="1.50" data-desc="20%"><img src="img/cocacola.jpg" alt="Coca-Cola" onerror="this.style.display='none'"><h3>Coca-Cola</h3></div>
+      <div class="producto" data-nombre="Fioravanti" data-precio="1.00" data-normal="1.25" data-desc="20%"><img src="img/fioravanti.jpg" alt="Fioravanti" onerror="this.style.display='none'"><h3>Fioravanti</h3></div>
+      <div class="producto" data-nombre="Pepsi" data-precio="0.96" data-normal="1.20" data-desc="20%"><img src="img/pepsi.jpg" alt="Pepsi" onerror="this.style.display='none'"><h3>Pepsi</h3></div>
+      <div class="producto" data-nombre="Sprite" data-precio="1.00" data-normal="1.25" data-desc="20%"><img src="img/sprite.jpg" alt="Sprite" onerror="this.style.display='none'"><h3>Sprite</h3></div>
+      <div class="producto" data-nombre="Fanta" data-precio="1.00" data-normal="1.25" data-desc="20%"><img src="img/fanta.jpg" alt="Fanta" onerror="this.style.display='none'"><h3>Fanta</h3></div>
+      <div class="producto" data-nombre="Inca Kola" data-precio="1.04" data-normal="1.30" data-desc="20%"><img src="img/inca-kola.jpg" alt="Inca Kola" onerror="this.style.display='none'"><h3>Inca Kola</h3></div>
+      <div class="producto" data-nombre="Tropical" data-precio="0.88" data-normal="1.10" data-desc="20%"><img src="img/tropical.jpg" alt="Tropical" onerror="this.style.display='none'"><h3>Tropical</h3></div>
+      <div class="producto" data-nombre="Manzana" data-precio="0.88" data-normal="1.10" data-desc="20%"><img src="img/manzana.jpg" alt="Manzana" onerror="this.style.display='none'"><h3>Manzana</h3></div>
+      <div class="producto" data-nombre="7Up" data-precio="0.96" data-normal="1.20" data-desc="20%"><img src="img/7up.jpg" alt="7Up" onerror="this.style.display='none'"><h3>7Up</h3></div>
+      <div class="producto" data-nombre="Gallito" data-precio="0.80" data-normal="1.00" data-desc="20%"><img src="img/gallito.jpg" alt="Gallito" onerror="this.style.display='none'"><h3>Gallito</h3></div>
+    </section>
+
+    <h2>2. Agua embotellada</h2>
+    <section class="grid">
+      <div class="producto" data-nombre="Dasani" data-precio="0.48" data-normal="0.60" data-desc="20%"><img src="img/ds.jpg" alt="Dasani" onerror="this.style.display='none'"><h3>Dasani</h3></div>
+      <div class="producto" data-nombre="Güitig" data-precio="0.64" data-normal="0.80" data-desc="20%"><img src="img/gu.jpg" alt="Güitig" onerror="this.style.display='none'"><h3>Güitig</h3></div>
+      <div class="producto" data-nombre="Tesalia" data-precio="0.48" data-normal="0.60" data-desc="20%"><img src="img/te.jpg" alt="Tesalia" onerror="this.style.display='none'"><h3>Tesalia</h3></div>
+      <div class="producto" data-nombre="Cielo" data-precio="0.40" data-normal="0.50" data-desc="20%"><img src="img/cl.jpg" alt="Cielo" onerror="this.style.display='none'"><h3>Cielo</h3></div>
+      <div class="producto" data-nombre="Todo Natural" data-precio="0.44" data-normal="0.55" data-desc="20%"><img src="img/td.jpg" alt="Todo Natural" onerror="this.style.display='none'"><h3>Todo Natural</h3></div>
+      <div class="producto" data-nombre="Esplendor" data-precio="0.44" data-normal="0.55" data-desc="20%"><img src="img/es.jpg" alt="Esplendor" onerror="this.style.display='none'"><h3>Esplendor</h3></div>
+    </section>
+
+    <h2>3. Cervezas y bebidas alcohólicas</h2>
+    <section class="grid">
+      <div class="producto" data-nombre="Pilsen" data-precio="1.40" data-normal="1.75" data-desc="20%"><img src="img/pilsen.jpg" alt="Pilsen" onerror="this.style.display='none'"><h3>Pilsen</h3></div>
+      <div class="producto" data-nombre="Club Premium" data-precio="1.60" data-normal="2.00" data-desc="20%"><img src="img/club-premium.jpg" alt="Club Premium" onerror="this.style.display='none'"><h3>Club Premium</h3></div>
+      <div class="producto" data-nombre="Luz Pilsener" data-precio="1.20" data-normal="1.50" data-desc="20%"><img src="img/luz-pilsener.jpg" alt="Luz Pilsener" onerror="this.style.display='none'"><h3>Luz Pilsener</h3></div>
+      <div class="producto" data-nombre="Nuestra Siembra" data-precio="1.20" data-normal="1.50" data-desc="20%"><img src="img/nuestra-siembra.jpg" alt="Nuestra Siembra" onerror="this.style.display='none'"><h3>Nuestra Siembra</h3></div>
+      <div class="producto" data-nombre="Corona" data-precio="2.00" data-normal="2.50" data-desc="20%"><img src="img/corona.jpg" alt="Corona" onerror="this.style.display='none'"><h3>Corona</h3></div>
+      <div class="producto" data-nombre="Budweiser" data-precio="1.60" data-normal="2.00" data-desc="20%"><img src="img/budweiser.jpg" alt="Budweiser" onerror="this.style.display='none'"><h3>Budweiser</h3></div>
+      <div class="producto" data-nombre="Stella Artois" data-precio="2.00" data-normal="2.50" data-desc="20%"><img src="img/stella-artois.jpg" alt="Stella Artois" onerror="this.style.display='none'"><h3>Stella Artois</h3></div>
+      <div class="producto" data-nombre="Biela" data-precio="1.00" data-normal="1.25" data-desc="20%"><img src="img/biela.jpg" alt="Biela" onerror="this.style.display='none'"><h3>Biela</h3></div>
+      <div class="producto" data-nombre="Heineken" data-precio="1.80" data-normal="2.25" data-desc="20%"><img src="img/heineken.jpg" alt="Heineken" onerror="this.style.display='none'"><h3>Heineken</h3></div>
+      <div class="producto" data-nombre="Zhumir" data-precio="6.40" data-normal="8.00" data-desc="20%"><img src="img/zhumir.jpg" alt="Zhumir" onerror="this.style.display='none'"><h3>Zhumir</h3></div>
+      <div class="producto" data-nombre="Cristal" data-precio="5.60" data-normal="7.00" data-desc="20%"><img src="img/cristal.jpg" alt="Cristal" onerror="this.style.display='none'"><h3>Cristal</h3></div>
+      <div class="producto" data-nombre="Switch" data-precio="1.60" data-normal="2.00" data-desc="20%"><img src="img/switch.jpg" alt="Switch" onerror="this.style.display='none'"><h3>Switch</h3></div>
+      <div class="producto" data-nombre="Veneno" data-precio="1.60" data-normal="2.00" data-desc="20%"><img src="img/veneno.jpg" alt="Veneno" onerror="this.style.display='none'"><h3>Veneno</h3></div>
+    </section>
+
+    <h2>4. Jugos, néctares y tés listos para beber</h2>
+    <section class="grid">
+      <div class="producto" data-nombre="Del Valle" data-precio="1.04" data-normal="1.30" data-desc="20%"><img src="img/del-valle.jpg" alt="Del Valle" onerror="this.style.display='none'"><h3>Del Valle</h3></div>
+      <div class="producto" data-nombre="Sunny" data-precio="0.80" data-normal="1.00" data-desc="20%"><img src="img/sunny.jpg" alt="Sunny" onerror="this.style.display='none'"><h3>Sunny</h3></div>
+      <div class="producto" data-nombre="Pulpa" data-precio="0.88" data-normal="1.10" data-desc="20%"><img src="img/pulpa.jpg" alt="Pulpa" onerror="this.style.display='none'"><h3>Pulpa</h3></div>
+      <div class="producto" data-nombre="Natura" data-precio="0.96" data-normal="1.20" data-desc="20%"><img src="img/natura.jpg" alt="Natura" onerror="this.style.display='none'"><h3>Natura</h3></div>
+      <div class="producto" data-nombre="Tampico" data-precio="1.20" data-normal="1.50" data-desc="20%"><img src="img/tampico.jpg" alt="Tampico" onerror="this.style.display='none'"><h3>Tampico</h3></div>
+      <div class="producto" data-nombre="Fuze Tea" data-precio="0.96" data-normal="1.20" data-desc="20%"><img src="img/fuze-tea.jpg" alt="Fuze Tea" onerror="this.style.display='none'"><h3>Fuze Tea</h3></div>
+      <div class="producto" data-nombre="Nestea" data-precio="0.96" data-normal="1.20" data-desc="20%"><img src="img/nestea.jpg" alt="Nestea" onerror="this.style.display='none'"><h3>Nestea</h3></div>
+      <div class="producto" data-nombre="Avena Toni" data-precio="0.96" data-normal="1.20" data-desc="20%"><img src="img/avena-toni.jpg" alt="Avena Toni" onerror="this.style.display='none'"><h3>Avena Toni</h3></div>
+      <div class="producto" data-nombre="Avena Polaca" data-precio="1.04" data-normal="1.30" data-desc="20%"><img src="img/avena-polaca.jpg" alt="Avena Polaca" onerror="this.style.display='none'"><h3>Avena Polaca</h3></div>
+    </section>
+
+    <h2>5. Bebidas isotónicas y energizantes</h2>
+    <section class="grid">
+      <div class="producto" data-nombre="Sporade" data-precio="0.64" data-normal="0.80" data-desc="20%"><img src="img/sporade.jpg" alt="Sporade" onerror="this.style.display='none'"><h3>Sporade</h3></div>
+      <div class="producto" data-nombre="Gatorade" data-precio="0.96" data-normal="1.20" data-desc="20%"><img src="img/gatorade.jpg" alt="Gatorade" onerror="this.style.display='none'"><h3>Gatorade</h3></div>
+      <div class="producto" data-nombre="Powerade" data-precio="0.96" data-normal="1.20" data-desc="20%"><img src="img/powerade.jpg" alt="Powerade" onerror="this.style.display='none'"><h3>Powerade</h3></div>
+      <div class="producto" data-nombre="V220" data-precio="0.80" data-normal="1.00" data-desc="20%"><img src="img/v220.jpg" alt="V220" onerror="this.style.display='none'"><h3>V220</h3></div>
+      <div class="producto" data-nombre="Vive100" data-precio="0.64" data-normal="0.80" data-desc="20%"><img src="img/vive100.jpg" alt="Vive100" onerror="this.style.display='none'"><h3>Vive100</h3></div>
+      <div class="producto" data-nombre="Red Bull" data-precio="1.80" data-normal="2.25" data-desc="20%"><img src="img/red-bull.jpg" alt="Red Bull" onerror="this.style.display='none'"><h3>Red Bull</h3></div>
+      <div class="producto" data-nombre="Monster Energy" data-precio="2.00" data-normal="2.50" data-desc="20%"><img src="img/monster-energy.jpg" alt="Monster Energy" onerror="this.style.display='none'"><h3>Monster Energy</h3></div>
+    </section>
+  </main>
+  <footer>© 2026 FERTIMARKET | Todos los derechos reservados</footer>
+  <script>
+    function toggleDD(e) { e.stopPropagation(); document.getElementById('dd-prod').classList.toggle('open'); }
+    document.addEventListener('click', () => document.getElementById('dd-prod').classList.remove('open'));
+    const paginaActual = 'bebidas.html';
+    localStorage.setItem('fertimarket_ultima_pagina', paginaActual);
+    const c = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+    document.getElementById('contador-carrito').textContent = c.reduce((a, b) => a + (parseInt(b.cantidad || 1, 10)), 0);
+    document.querySelectorAll('.producto').forEach(card => {
+      const nombre = card.dataset.nombre, precio = parseFloat(card.dataset.precio).toFixed(2), normal = parseFloat(card.dataset.normal).toFixed(2), desc = card.dataset.desc;
+      const d = document.createElement('div');
+      d.innerHTML = `<div class="oferta-linea"><span class="oferta-txt">Precio oferta</span><span class="badge-desc">-${desc}</span></div><div class="precio-actual">$${precio}</div><div class="precio-normal">Precio normal: <s>$${normal}</s></div><div class="vigencia">Válido hasta <strong>3-1-2027</strong></div><div class="disponible">Disponible en <strong>FertiMarket</strong></div>`;
+      card.appendChild(d);
+      card.addEventListener('click', () => {
+        localStorage.setItem('fertimarket_ultima_pagina', paginaActual);
+        const carrito = JSON.parse(localStorage.getItem('fertimarket_carrito')) || [];
+        const i = carrito.findIndex(p => p.nombre === nombre);
+        if (i >= 0) carrito[i].cantidad = (parseInt(carrito[i].cantidad || 1, 10)) + 1;
+        else carrito.push({ nombre, precio, cantidad: 1 });
+        localStorage.setItem('fertimarket_carrito', JSON.stringify(carrito));
+        window.location.href = 'carrito.html';
+      });
+    });
+  </script>
+</body>
+</html>
